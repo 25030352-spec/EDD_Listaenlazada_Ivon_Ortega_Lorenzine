@@ -32,6 +32,9 @@ internal class Program
                 case 9: BusquedaSecuencial(); break;
                 case 10: BusquedaMejorada(); break;
                 case 11: BuscarTodos(); break;
+                case 12: OrdenarBurbuja(); break;
+                case 13: OrdenarSeleccion(); break;
+                case 14: OrdenarInsercion(); break;
                 case 15:
                     Console.WriteLine("Hasta luego. ");
                     break;
@@ -251,6 +254,41 @@ internal class Program
         }
         MostrarTiempo(tiempo);
     }
+    //---Ordenamiento---
+    private static void OrdenarBurbuja()
+    {
+        Ordenar("Burbuja", _lista.OrdenamientoBurbuja);
+    }
+
+    private static void OrdenarSeleccion()
+    {
+        Ordenar("Seleccion", _lista.OdernamientoSeleccion);
+    }
+
+    private static void OrdenarInsercion()
+    {
+        Ordenar("Insercion", _lista.OdernamientoIsercion);
+    }
+
+    private static void Ordenar(string nombre, Action algoritmo)
+    {
+        if (!HayElementos()) return;
+
+        if (_lista.Cantidad <= 50)
+        {
+            Console.WriteLine($"Antes:\n{_lista}\n");
+        }
+        else if (_lista.Cantidad >= 50000)
+        {
+            Console.WriteLine("Con tantos registros este algoritmo puede tardar varios minutos. Espera...");
+        }
+
+        long tiempo = Cronometro.Medir(algoritmo);
+
+        Console.WriteLine($"Ordenamiento {nombre} terminado.");
+        MostrarTiempo(tiempo);
+        MostrarLista("Despues", _lista);
+    }
     //---Auxiliares---
     private static bool HayElementos()
     {
@@ -290,5 +328,6 @@ internal class Program
         return false;
     }
 }
+
 
 
