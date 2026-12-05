@@ -200,6 +200,10 @@ namespace ListaEnlazada.Logica
             {
                 return true;
             }
+            if (EsPar(numero))
+            {
+                return false;
+            }
 
             for (int i = 3; (long)i * i <= numero; i += 2)
             {
@@ -312,8 +316,9 @@ namespace ListaEnlazada.Logica
                         Intercambiar(actual, siguiente);
                         huboCambio = true;
                     }
-                    limite = actual;
+                    actual = siguiente;
                 }
+                limite = actual;
             } while (huboCambio);
         }
 
@@ -323,7 +328,7 @@ namespace ListaEnlazada.Logica
             for (Nodo? i = _inicio; i != null && i.Siguiente != null; i = i.Siguiente)
             {
                 Nodo minimo = i;
-                for (Nodo? j = i.Siguiente; j != null; i = i.Siguiente)
+                for (Nodo? j = i.Siguiente; j != null; j = j.Siguiente)
                 {
                     if (j.Dato < minimo.Dato)
                     {
@@ -385,7 +390,7 @@ namespace ListaEnlazada.Logica
         {
             int aux = a.Dato;
             a.Dato = b.Dato;
-            a.Dato = aux;
+            b.Dato = aux;
         }
     }
 }

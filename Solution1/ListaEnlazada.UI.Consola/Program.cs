@@ -52,16 +52,22 @@ internal class Program
     private static void MostrarMenu()
     {
         Console.Clear();
-        Console.WriteLine("---Lista Enlazada---");
+        Console.WriteLine("---Lista Enlazada---\n");
         Console.WriteLine("Menu de opciones");
         Console.WriteLine("1. Agregar");
         Console.WriteLine("2. Insertar");
         Console.WriteLine("3. Eliminar");
         Console.WriteLine("4. Cambiar");
         Console.WriteLine("5. Mostrar Lista");
-        Console.WriteLine("6. Llenar aleatoriamente");
+        Console.WriteLine("6. Llenar Aleatoriamente");
         Console.WriteLine("7. Obtener Pares");
         Console.WriteLine("8. Obtener Primos");
+        Console.WriteLine("9. Busqueda Secuencial");
+        Console.WriteLine("10. Busqueda Mejorada");
+        Console.WriteLine("11. Buscar Todos");
+        Console.WriteLine("12. Ordenamiento Burbuja");
+        Console.WriteLine("13. Ordenamiento Seleccion");
+        Console.WriteLine("14. Ordenamiento Insercion");
         Console.WriteLine("15. Salir\n");
         Console.WriteLine($"[Elementos en la lista: {_lista.Cantidad}]\n");
 
@@ -310,7 +316,7 @@ internal class Program
         {
             Console.WriteLine($"{titulo} tiene {lista.Cantidad} elementos. Mostrar todos? (s/n): ");
             string? respuesta = Console.ReadLine();
-            if (respuesta == null || respuesta.Trim().ToLower().StartsWith("s"))
+            if (respuesta == null || !respuesta.Trim().ToLower().StartsWith("s"))
             {
                 return;
             }
@@ -328,6 +334,3 @@ internal class Program
         return false;
     }
 }
-
-
-
